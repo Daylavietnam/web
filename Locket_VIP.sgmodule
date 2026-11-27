@@ -1,6 +1,6 @@
 #!url=https://raw.githubusercontent.com/Daylavietnam/web/refs/heads/main/Locket_VIP.sgmodule
 #!name=Locket Gold VIP (Multi-User)
-#!desc=Cấu hình mở khóa Locket Gold độc lập, dùng chung nhiều thiết bị.
+#!desc=Cấu hình mở khóa Locket Gold độc lập kèm xử lý bộ lọc và khung viền.
 #!system=ios
 
 [Rule]
@@ -27,11 +27,14 @@ DOMAIN,buy.itunes.apple.com,DIRECT
 DOMAIN,api.locketcamera.com,DIRECT
 DOMAIN,api.revenuecat.com,DIRECT
 DOMAIN,firebaseremoteconfig.googleapis.com,DIRECT
+DOMAIN,160-191-243-51.sslip.io,DIRECT
 DOMAIN-SUFFIX,sentry.io,REJECT
 DOMAIN-SUFFIX,ingest.sentry.io,REJECT
 
 [URL Rewrite]
-^https?:\/\/i\.ibb\.co\/(.+?)(?:_system(?:Small|Medium|Large|ExtraLarge)(?:@[0-9]x)?|@[0-9]x)\.png(\?.*)?$ https://i.ibb.co/$1.png$2 302
+^https?:\/\/160-191-243-51\.sslip\.io(?::\d+)?\/(?:assets\/widget_frames|assets\/frames|uploads\/frames)\/(.+?)(?:_system(?:Small|Medium|Large|ExtraLarge)(?:@[0-9]x)?|@[0-9]x)\.png(\?.*)?$ https://160-191-243-51.sslip.io:8443/assets/frames/$1.png$2 302 ^https?:\/\/i\.ibb\.co\/(.+?)(?:_system(?:Small\vert{}Medium\vert{}Large\vert{}ExtraLarge)(?:@[0-9]x)?\vert{}@[0-9]x)\.png(\?.*)?$ https://i.ibb.co/$1.png$2 302
+^https?:\/\/(us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/generateFilteredImage https://160-191-243-51.sslip.io:8443/generateFilteredImage?token=VANDUNG 307
+^https?:\/\/(us-central1-locket-4252a\.cloudfunctions\.net|[^\/]*locketcamera\.com)\/(?:v\d+\/)?(generateCaption[^?\s]*|generateQuote[^?\s]*|getQuote[^?\s]*|generateBreakingNews[^?\s]*)(\?.*)?$ https://160-191-243-51.sslip.io:8443/$2?token=VANDUNG 307
 
 [Header Rewrite]
 ^https?:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers) header-del x-revenuecat-etag
@@ -56,14 +59,4 @@ DOMAIN-SUFFIX,ingest.sentry.io,REJECT
 deleteHeader_RC = type=http-request,pattern=^https?:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers),script-path=https://raw.githubusercontent.com/Daylavietnam/web/refs/heads/main/deleteHeader.js,timeout=90
 deleteHeader_Firebase = type=http-request,pattern=^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+,script-path=https://raw.githubusercontent.com/Daylavietnam/web/refs/heads/main/deleteHeader.js,timeout=90
 
-revenuecat = type=http-response,pattern=^https?:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers),script-path=https://raw.githubusercontent.com/Daylavietnam/web/refs/heads/main/Locket_minhhiep08.js,requires-body=true,max-size=-1,timeout=90,script-update-interval=0
-locket_rc = type=http-response,pattern=^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+,script-path=https://raw.githubusercontent.com/Daylavietnam/web/refs/heads/main/Locket_Unlocked.js,requires-body=true,max-size=-1,timeout=90,script-update-interval=0
-
-locket_change_profile = type=http-request,pattern=^https:\/\/api\.locketcamera\.com\/changeProfileInfo,script-path=https://raw.githubusercontent.com/Daylavietnam/web/refs/heads/main/locket_filter_unlock.js,timeout=90
-locket_filter_resp = type=http-response,pattern=^https:\/\/api\.locketcamera\.com\/(getAccountInfo|checkAccess|getSubscription|checkSubscription|getFilters|fetchFilters|unlockFilter|verifyPurchase|getMomentViews|fetchMomentViews|getMomentViewers|getMomentActivity|getLatestMomentV2|getMoments|fetchMoments),requires-body=true,max-size=-1,script-path=https://raw.githubusercontent.com/Daylavietnam/web/refs/heads/main/locket_filter_unlock.js,timeout=90
-
-[Host]
-firebaseremoteconfigrealtime.googleapis.com = 0.0.0.0
-
-[MITM]
-hostname = %APPEND% -firebasestorage.googleapis.com, -*.firebasestorage.app, -storage.googleapis.com, -*.appspot.com, -firebaseinstallations.googleapis.com, -identitytoolkit.googleapis.com, -securetoken.googleapis.com, -firestore.googleapis.com, -*.firebaseio.com, -*.firebasedatabase.app, -www.googleapis.com, -oauth2.googleapis.com, -people.googleapis.com, api.revenuecat.com, firebaseremoteconfig.googleapis.com, api.locketcamera.com, us-central1-locket-4252a.cloudfunctions.net, i.ibb.co, *.locketcamera.com
+revenuecat = type=http-response,pattern=^https?:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers),script-path=
