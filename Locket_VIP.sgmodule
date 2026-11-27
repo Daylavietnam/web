@@ -1,0 +1,69 @@
+#!url=https://raw.githubusercontent.com/Daylavietnam/web/refs/heads/main/Locket_VIP.sgmodule
+#!name=Locket Gold VIP (Multi-User)
+#!desc=Cấu hình mở khóa Locket Gold độc lập, dùng chung nhiều thiết bị.
+#!system=ios
+
+[Rule]
+AND,((DOMAIN,firebaseremoteconfig.googleapis.com),(PROTOCOL,UDP)),REJECT
+AND,((DOMAIN,api.revenuecat.com),(PROTOCOL,UDP)),REJECT
+AND,((DOMAIN,api.locketcamera.com),(PROTOCOL,UDP)),REJECT
+AND,((DOMAIN-SUFFIX,locketcamera.com),(PROTOCOL,UDP)),REJECT
+AND,((DOMAIN,us-central1-locket-4252a.cloudfunctions.net),(PROTOCOL,UDP)),REJECT
+DOMAIN,firestore.googleapis.com,DIRECT
+DOMAIN-SUFFIX,firebaseio.com,DIRECT
+DOMAIN-SUFFIX,firebasedatabase.app,DIRECT
+DOMAIN,us-central1-locket-4252a.cloudfunctions.net,DIRECT
+DOMAIN,www.googleapis.com,DIRECT
+DOMAIN,oauth2.googleapis.com,DIRECT
+DOMAIN,people.googleapis.com,DIRECT
+DOMAIN,firebasestorage.googleapis.com,DIRECT
+DOMAIN-SUFFIX,firebasestorage.app,DIRECT
+DOMAIN,storage.googleapis.com,DIRECT
+DOMAIN-SUFFIX,appspot.com,DIRECT
+DOMAIN,firebaseinstallations.googleapis.com,DIRECT
+DOMAIN,identitytoolkit.googleapis.com,DIRECT
+DOMAIN,securetoken.googleapis.com,DIRECT
+DOMAIN,buy.itunes.apple.com,DIRECT
+DOMAIN,api.locketcamera.com,DIRECT
+DOMAIN,api.revenuecat.com,DIRECT
+DOMAIN,firebaseremoteconfig.googleapis.com,DIRECT
+DOMAIN-SUFFIX,sentry.io,REJECT
+DOMAIN-SUFFIX,ingest.sentry.io,REJECT
+
+[URL Rewrite]
+^https?:\/\/i\.ibb\.co\/(.+?)(?:_system(?:Small|Medium|Large|ExtraLarge)(?:@[0-9]x)?|@[0-9]x)\.png(\?.*)?$ https://i.ibb.co/$1.png$2 302
+
+[Header Rewrite]
+^https?:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers) header-del x-revenuecat-etag
+^https?:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers) header-del X-RevenueCat-ETag
+^https?:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers) header-del if-none-match
+^https?:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers) header-del If-None-Match
+^https?:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers) header-del if-modified-since
+^https?:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers) header-del If-Modified-Since
+
+^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+ header-del if-none-match
+^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+ header-del If-None-Match
+^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+ header-del if-modified-since
+^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+ header-del If-Modified-Since
+^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+ header-del x-goog-if-none-match
+
+^https?:\/\/api\.locketcamera\.com\/(getAccountInfo|getMomentViews|fetchMomentViews|getMomentViewers|getMomentActivity|getLatestMomentV2|getMoments|fetchMoments) header-del if-none-match
+^https?:\/\/api\.locketcamera\.com\/(getAccountInfo|getMomentViews|fetchMomentViews|getMomentViewers|getMomentActivity|getLatestMomentV2|getMoments|fetchMoments) header-del If-None-Match
+^https?:\/\/api\.locketcamera\.com\/(getAccountInfo|getMomentViews|fetchMomentViews|getMomentViewers|getMomentActivity|getLatestMomentV2|getMoments|fetchMoments) header-del if-modified-since
+^https?:\/\/api\.locketcamera\.com\/(getAccountInfo|getMomentViews|fetchMomentViews|getMomentViewers|getMomentActivity|getLatestMomentV2|getMoments|fetchMoments) header-del If-Modified-Since
+
+[Script]
+deleteHeader_RC = type=http-request,pattern=^https?:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers),script-path=https://raw.githubusercontent.com/Daylavietnam/web/refs/heads/main/deleteHeader.js,timeout=90
+deleteHeader_Firebase = type=http-request,pattern=^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+,script-path=https://raw.githubusercontent.com/Daylavietnam/web/refs/heads/main/deleteHeader.js,timeout=90
+
+revenuecat = type=http-response,pattern=^https?:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers),script-path=https://raw.githubusercontent.com/Daylavietnam/web/refs/heads/main/Locket_minhhiep08.js,requires-body=true,max-size=-1,timeout=90,script-update-interval=0
+locket_rc = type=http-response,pattern=^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+,script-path=https://raw.githubusercontent.com/Daylavietnam/web/refs/heads/main/Locket_Unlocked.js,requires-body=true,max-size=-1,timeout=90,script-update-interval=0
+
+locket_change_profile = type=http-request,pattern=^https:\/\/api\.locketcamera\.com\/changeProfileInfo,script-path=https://raw.githubusercontent.com/Daylavietnam/web/refs/heads/main/locket_filter_unlock.js,timeout=90
+locket_filter_resp = type=http-response,pattern=^https:\/\/api\.locketcamera\.com\/(getAccountInfo|checkAccess|getSubscription|checkSubscription|getFilters|fetchFilters|unlockFilter|verifyPurchase|getMomentViews|fetchMomentViews|getMomentViewers|getMomentActivity|getLatestMomentV2|getMoments|fetchMoments),requires-body=true,max-size=-1,script-path=https://raw.githubusercontent.com/Daylavietnam/web/refs/heads/main/locket_filter_unlock.js,timeout=90
+
+[Host]
+firebaseremoteconfigrealtime.googleapis.com = 0.0.0.0
+
+[MITM]
+hostname = %APPEND% -firebasestorage.googleapis.com, -*.firebasestorage.app, -storage.googleapis.com, -*.appspot.com, -firebaseinstallations.googleapis.com, -identitytoolkit.googleapis.com, -securetoken.googleapis.com, -firestore.googleapis.com, -*.firebaseio.com, -*.firebasedatabase.app, -www.googleapis.com, -oauth2.googleapis.com, -people.googleapis.com, api.revenuecat.com, firebaseremoteconfig.googleapis.com, api.locketcamera.com, us-central1-locket-4252a.cloudfunctions.net, i.ibb.co, *.locketcamera.com
