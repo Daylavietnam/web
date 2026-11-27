@@ -1,4 +1,4 @@
-var __LOCKET_BACKEND_ORIGIN__ = "";
+var __LOCKET_BACKEND_ORIGIN__ = "https://locketfilterserver.onrender.com";
 var __LOCKET_TOKEN__ = "";
 
 function _0x4920() {
