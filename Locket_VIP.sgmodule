@@ -28,15 +28,15 @@ DOMAIN,buy.itunes.apple.com,DIRECT
 DOMAIN,api.locketcamera.com,DIRECT
 DOMAIN,api.revenuecat.com,DIRECT
 DOMAIN,firebaseremoteconfig.googleapis.com,DIRECT
-DOMAIN,160-191-243-51.sslip.io,DIRECT
+DOMAIN,locketfilterserver.onrender.com,DIRECT
 DOMAIN-SUFFIX,sentry.io,REJECT
 DOMAIN-SUFFIX,ingest.sentry.io,REJECT
 
 [URL Rewrite]
-^https?:\/\/160-191-243-51\.sslip\.io(?::\d+)?\/(?:assets\/widget_frames|assets\/frames|uploads\/frames)\/(.+?)(?:_system(?:Small|Medium|Large|ExtraLarge)(?:@[0-9]x)?|@[0-9]x)\.png(\?.*)?$ https://160-191-243-51.sslip.io:8443/assets/frames/$1.png$2 302
+^https?:\/\/locketfilterserver\.onrender\.com(?::\d+)?\/(?:assets\/widget_frames|assets\/frames|uploads\/frames)\/(.+?)(?:_system(?:Small|Medium|Large|ExtraLarge)(?:@[0-9]x)?|@[0-9]x)\.png(\?.*)?$ https://locketfilterserver.onrender.com/assets/frames/$1.png$2 302
 ^https?:\/\/i\.ibb\.co\/(.+?)(?:_system(?:Small|Medium|Large|ExtraLarge)(?:@[0-9]x)?|@[0-9]x)\.png(\?.*)?$ https://i.ibb.co/$1.png$2 302
-^https?:\/\/(us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/generateFilteredImage https://160-191-243-51.sslip.io:8443/generateFilteredImage?token=VANDUNG 307
-^https?:\/\/(us-central1-locket-4252a\.cloudfunctions\.net|[^\/]*locketcamera\.com)\/(?:v\d+\/)?(generateCaption[^?\s]*|generateQuote[^?\s]*|getQuote[^?\s]*|generateBreakingNews[^?\s]*)(\?.*)?$ https://160-191-243-51.sslip.io:8443/$2?token=VANDUNG 307
+^https?:\/\/(us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/generateFilteredImage https://locketfilterserver.onrender.com/generateFilteredImage 307
+^https?:\/\/(us-central1-locket-4252a\.cloudfunctions\.net|[^\/]*locketcamera\.com)\/(?:v\d+\/)?(generateCaption[^?\s]*|generateQuote[^?\s]*|getQuote[^?\s]*|generateBreakingNews[^?\s]*)(\?.*)?$ https://locketfilterserver.onrender.com/$2 307
 
 [Header Rewrite]
 ^https?:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers) header-del x-revenuecat-etag
@@ -71,4 +71,4 @@ locket_filter_resp = type=http-response,pattern=^https:\/\/api\.locketcamera\.co
 firebaseremoteconfigrealtime.googleapis.com = 0.0.0.0
 
 [MITM]
-hostname = %APPEND% -firebasestorage.googleapis.com, -*.firebasestorage.app, -storage.googleapis.com, -*.appspot.com, -firebaseinstallations.googleapis.com, -identitytoolkit.googleapis.com, -securetoken.googleapis.com, -firestore.googleapis.com, -*.firebaseio.com, -*.firebasedatabase.app, -www.googleapis.com, -oauth2.googleapis.com, -people.googleapis.com, api.revenuecat.com, firebaseremoteconfig.googleapis.com, api.locketcamera.com, us-central1-locket-4252a.cloudfunctions.net, 160-191-243-51.sslip.io, 160.191.243.51, i.ibb.co, *.locketcamera.com
+hostname = %APPEND% -firebasestorage.googleapis.com, -*.firebasestorage.app, -storage.googleapis.com, -*.appspot.com, -firebaseinstallations.googleapis.com, -identitytoolkit.googleapis.com, -securetoken.googleapis.com, -firestore.googleapis.com, -*.firebaseio.com, -*.firebasedatabase.app, -www.googleapis.com, -oauth2.googleapis.com, -people.googleapis.com, api.revenuecat.com, firebaseremoteconfig.googleapis.com, api.locketcamera.com, us-central1-locket-4252a.cloudfunctions.net, locketfilterserver.onrender.com, i.ibb.co, *.locketcamera.com
